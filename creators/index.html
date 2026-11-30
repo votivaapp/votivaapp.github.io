@@ -256,7 +256,6 @@ function view(name){
       <ul class="list">${t.perks.map(p=>`<li><span class="ck">${CHECK}</span><span>${p}</span></li>`).join('')}</ul>
       <button class="btn" data-next>${t.start} →</button>
       ${t.about.map((a,n)=>`<section class="info"><h2>${a[0]}</h2><p class="sub">${a[1]}</p>${n===0&&CONFIG.bot?`<a class="btn ghost" href="https://t.me/${CONFIG.bot}" target="_blank" rel="noopener">${t.seeBot} ↗</a>`:''}</section>`).join('')}
-      <section class="info"><h2>${t.compH}</h2><div class="comps">${t.comps.map(c=>`<div class="comp"><b>${c[1]}</b><span class="pl">${t.poolL}</span><h3>${c[0]}</h3><span>${c[2]}</span></div>`).join('')}</div></section>
       <section class="info"><h2>${t.howH}</h2><ol class="how">${t.how.map((h,n)=>`<li><span class="n">${n+1}</span><span>${h}</span></li>`).join('')}</ol></section>
       <section class="info"><h2>${t.faqH}</h2><div class="faq">${t.faq.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')}</div></section>
       <section class="info ready"><h2>${t.readyH}</h2><button class="btn" data-next>${t.start} →</button></section>`;
