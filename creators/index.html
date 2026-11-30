@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#361968">
+<!-- TikTok Pixel / Meta Pixel: paste the base codes here -->
+<title>VOTIVA Creators</title>
+<meta name="description" content="Film short videos, promote Cambodia's newest beauty competition and get paid. Up to $1,000 a month for top creators.">
+<meta property="og:title" content="Be the face of VOTIVA">
+<meta property="og:description" content="Film short videos from your phone and get paid. Apply in 3 minutes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;800;900&family=Inter:wght@500;600;700&family=Kantumruy+Pro:wght@400;600;700&display=swap">
+</head>
+<body>
+<style>
+/* VOICE occasion: an exciting casting call, not a job form
+   IDEA a casting card that fills up as she answers, the $1,000 goal at the end of the bar
+   PICTURE the live progress track with the salary marker, plus a phone-sized step card
+   COLOUR deep lavender ground, soft violet, rose red for actions, white ink
+   TYPE Archivo 900 display + Inter / Kantumruy Pro text
+   LAYOUT one centred card per step; phone first, same on laptop */
+:root{color-scheme:dark;--bg:#1E0B40;--lav:#361968;--violet:#896EDE;--rose:#F64763;--pink:#FF9FB3;--ink:#fff;--soft:rgba(255,255,255,.72);--line:rgba(255,255,255,.16);--panel:rgba(255,255,255,.07)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,'Kantumruy Pro',system-ui,sans-serif;overflow-x:clip}
+body.km{font-family:'Kantumruy Pro',Inter,system-ui,sans-serif}
+.bg{position:fixed;inset:0;z-index:0;background:radial-gradient(70% 45% at 50% 0%,#6A35B8 0%,#4A2490 32%,#361968 58%,#1E0B40 100%)}
+.app{position:relative;z-index:1;min-height:100%;display:flex;flex-direction:column;max-width:520px;margin:0 auto;padding-top:calc(env(safe-area-inset-top,0px) + 14px);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 24px);padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.top{display:flex;align-items:center;gap:12px;min-height:44px}
+.brand{font:600 15px Inter;letter-spacing:.3em}
+.back{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:#fff;font-size:18px;cursor:pointer;flex:none}
+.back[hidden]{display:none}
+.track{flex:1;display:flex;align-items:center;gap:8px}
+.bar{flex:1;height:8px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+.fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--violet),var(--rose));transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.goal{flex:none;font:900 13px Archivo;color:var(--pink);white-space:nowrap}
+.mot{min-height:26px;margin-top:14px;font-weight:600;color:var(--pink);text-align:center}
+.stage{flex:1;display:flex;flex-direction:column;justify-content:center;padding-block:10px 20px}
+.step{animation:inR .45s cubic-bezier(.2,.8,.2,1) both}
+.step.rev{animation-name:inL}
+@keyframes inR{from{opacity:0;transform:translateX(48px)}to{opacity:1;transform:none}}
+@keyframes inL{from{opacity:0;transform:translateX(-48px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.step{animation:none}.fill{transition:none}}
+.kick{display:inline-block;padding:7px 16px;border-radius:99px;background:linear-gradient(90deg,var(--rose),#D5458A);font:800 12px Archivo;letter-spacing:.1em;text-transform:uppercase}
+body.km .kick{font-family:'Kantumruy Pro';letter-spacing:0;text-transform:none;font-size:14px}
+h1{font:900 clamp(44px,13vw,64px)/.92 Archivo;text-transform:uppercase;letter-spacing:-.01em;margin:18px 0 0}
+h1 .r{color:var(--rose);display:block}
+body.km h1{font-family:'Kantumruy Pro';font-weight:700;text-transform:none;font-size:clamp(34px,9vw,44px);line-height:1.3}
+.money{margin-top:22px;padding:18px 20px;border-radius:24px;background:var(--panel);border:1px solid var(--line);display:flex;align-items:center;gap:16px}
+.money>div{flex:none}
+.money b{font:900 clamp(40px,12vw,54px)/1 Archivo;white-space:nowrap;text-shadow:0 0 34px rgba(246,71,99,.6)}
+.money span{color:var(--soft);font-size:15px}
+h2{font:800 clamp(26px,7vw,32px)/1.2 Archivo;margin:0}
+body.km h2{font-family:'Kantumruy Pro';font-weight:700;font-size:clamp(24px,6.5vw,30px);line-height:1.45}
+.sub{color:var(--soft);margin:10px 0 0}
+.list{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-direction:column;gap:12px}
+.list li{display:flex;gap:12px;align-items:flex-start}
+.ck{flex:none;width:24px;height:24px;border-radius:50%;background:var(--rose);display:flex;align-items:center;justify-content:center;margin-top:1px}
+input[type=text],input[type=number],input[type=url]{width:100%;margin-top:22px;padding:16px 18px;border-radius:16px;border:1.5px solid var(--line);background:rgba(255,255,255,.08);color:#fff;font:600 18px Inter,'Kantumruy Pro',sans-serif;outline:none;transition:border-color .2s}
+input::placeholder{color:rgba(255,255,255,.4)}
+input:focus{border-color:var(--pink)}
+.field{margin-top:16px}
+.field label{display:block;font-weight:600;font-size:14px;color:var(--soft)}
+.field input{margin-top:6px}
+.err{min-height:22px;margin-top:10px;color:var(--pink);font-size:14px;font-weight:600}
+.opts{display:flex;flex-direction:column;gap:10px;margin-top:22px}
+.opts.chips{flex-direction:row;flex-wrap:wrap}
+.opt{display:flex;align-items:center;gap:12px;width:100%;padding:16px 18px;border-radius:16px;border:1.5px solid var(--line);background:var(--panel);color:#fff;font:600 17px Inter,'Kantumruy Pro',sans-serif;text-align:left;cursor:pointer;transition:border-color .2s,background .2s,transform .1s}
+body.km .opt{font-family:'Kantumruy Pro'}
+.chips .opt{width:auto;padding:12px 16px;font-size:15px}
+.opt:hover{border-color:rgba(255,255,255,.4)}
+.opt:active{transform:scale(.98)}
+.opt.on{border-color:var(--rose);background:rgba(246,71,99,.18)}
+.opt .k{flex:none;width:28px;height:28px;border-radius:8px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font:700 13px Inter;color:var(--soft)}
+.opt.on .k{background:var(--rose);border-color:var(--rose);color:#fff}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:24px;padding:18px 24px;border:0;border-radius:99px;background:linear-gradient(90deg,var(--rose),#D5458A);color:#fff;font:800 18px Inter,'Kantumruy Pro',sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 0 32px rgba(246,71,99,.5)}
+body.km .btn{font-family:'Kantumruy Pro';font-weight:700}
+.btn.ghost{background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.35);box-shadow:none;font-size:16px}
+.hint{font-size:13px;color:var(--soft);text-align:center;margin-top:10px}
+.cards{display:grid;gap:10px;margin-top:20px}
+.card{display:flex;gap:14px;align-items:center;padding:14px;border-radius:20px;background:var(--panel);border:1px solid var(--line)}
+.ph{flex:none;width:58px;height:84px;border-radius:12px;background:linear-gradient(160deg,#F47A8E,#896EDE 60%,#3D1F7A);display:flex;align-items:center;justify-content:center;font-size:26px;position:relative;overflow:hidden}
+.ph::after{content:'';position:absolute;left:8px;right:8px;bottom:8px;height:4px;border-radius:2px;background:rgba(255,255,255,.6)}
+.card h3{margin:0;font-size:16px}
+.card p{margin:2px 0 0;font-size:14px;color:var(--soft)}
+.reward{margin-top:16px;padding:16px 18px;border-radius:20px;background:linear-gradient(120deg,rgba(246,71,99,.28),rgba(137,110,222,.24));border:1px solid rgba(255,255,255,.2);font-weight:600}
+.script{margin-top:18px;padding:18px;border-radius:20px;background:#fff;color:#22104A;font:600 18px/1.7 'Kantumruy Pro',sans-serif;position:relative}
+.script .tag{position:absolute;top:-12px;left:16px;padding:4px 12px;border-radius:99px;background:var(--rose);color:#fff;font:800 12px Inter}
+.script .en{display:block;margin-top:8px;font:500 14px/1.5 Inter;color:#5B4A80}
+.tips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.tip{padding:12px;border-radius:16px;background:var(--panel);border:1px solid var(--line);font-size:14px}
+.tip i{display:block;font-style:normal;font-size:22px;margin-bottom:4px}
+.sum{margin-top:18px;border-radius:20px;background:var(--panel);border:1px solid var(--line);padding:6px 16px}
+.sum div{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.sum div:last-child{border-bottom:0}
+.sum span{color:var(--soft);flex:none}
+.sum b{text-align:right;overflow-wrap:anywhere}
+.crown{width:110px;margin:0 auto;display:block;animation:pop .7s .1s both}
+.center{text-align:center}
+.lang{display:grid;gap:12px;margin-top:28px}
+</style>
+
+<div class="bg"></div>
+<div class="app">
+  <div class="top">
+    <button class="back" id="back" hidden aria-label="Back">←</button>
+    <div class="brand" id="brand">VOTIVA</div>
+    <div class="track" id="track" hidden><div class="bar"><div class="fill" id="fill"></div></div><div class="goal">$1,000</div></div>
+  </div>
+  <div class="mot" id="mot"></div>
+  <main class="stage" id="stage"></main>
+</div>
+
+<script>
+{
+/* ===== CONFIG ===== */
+const CONFIG = {
+  manager: 'votivateam',   // Telegram username that receives applications
+  tiktok: 'https://www.tiktok.com/@votivacambodia',
+  webhook: ''              // optional: URL that also receives the answers as JSON (e.g. a Supabase function)
+};
+/* ================== */
+
+const CHECK = '<svg width="13" height="13" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const CROWN = '<svg class="crown" viewBox="0 0 40 24"><path d="M4 22 L6 8 L14 15 L20 4 L26 15 L34 8 L36 22 Z" stroke="#FF9FB3" stroke-width="2.4" stroke-linejoin="round" fill="rgba(246,71,99,.25)"/></svg>';
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const S = {
+  en: {
+    back:'Back', next:'Continue', ok:'OK',
+    kick:"We're hiring creators", t1:'Be the face', t2:'of VOTIVA',
+    introSub:"Film short videos, promote Cambodia's newest beauty competition and get paid for it.",
+    upto:'Up to', month:'a month for top creators',
+    perks:['Work from your phone, anywhere in Cambodia','Flexible schedule that fits your life','Takes about 3 minutes to apply'],
+    start:'Start my application',
+    m_name:'Your journey starts here ✨', q_name:"What's your name?", h_name:'The name you use on social media is fine too.', p_name:'Your name',
+    m_age:'Nice to meet you, {name}! 💜', q_age:'How old are you?', p_age:'Age', e_age:'Please enter your age.', e_minor:'This role is for ages 18 and up. We would love to hear from you when you turn 18 💜',
+    m_city:'Great! Creators from all over Cambodia are joining', q_city:'Where do you live?', city:['Phnom Penh','Siem Reap','Another province'],
+    m_social:"You're doing amazing 🔥", q_social:'Where do you post videos?', l_tt:'TikTok link or @username', l_fb:'Facebook page or profile link', q_fol:'How many followers do you have?', fol:['Under 1K','1K–10K','10K–50K','50K+'], h_social:'Small following? No problem. Your personality matters most.', e_social:'Add at least one TikTok or Facebook link.', e_fol:'Pick your follower range.',
+    m_km:'Halfway there! 💪', q_km:'Can you speak Khmer confidently on camera?', km:['Yes, I love the camera 🎥',"Yes, and I'm getting better",'Not yet, but I want to learn'],
+    m_en:'Love it! 💜', q_en:'How is your English?', en:['Fluent','Basic','Not really'],
+    m_exp:'Almost there. Up to $1,000 a month is waiting 💰', q_exp:'Have you made videos before?', exp:['Yes, I post regularly','Sometimes','Never, this would be my first'],
+    m_content:'This could be you 👀', q_content:"Here's what you'll create",
+    c:[['👑','No boyfriend? No problem','A 30-second talking video inviting girls to join.'],['💄','Get ready with me','Do your makeup while you tell the story.'],['💃','Dance + text','A trending sound, no talking, text on screen.']],
+    seeTT:'See our videos on TikTok',
+    m_expect:'Simple, fun and paid 💸', q_expect:'What we expect from you',
+    ex:['2–4 short videos a week, in Khmer','Follow our script and add your own style','Send us the original video file'],
+    reward:'In return: pay for every video, and up to $1,000 a month for top creators.',
+    agree:"Sounds great, I'm in!",
+    m_script:"Last step. You've got this! 🎬", q_script:'Your test video', s_sub:'Record this 20-second script on your phone so we can see your energy.',
+    tips:[['📱','Film vertically, facing window light'],['😄','Big smile, high energy'],['🗣️','Say VOTIVA as "Vo-TEE-va"'],['✨','One take is fine, no need to be perfect']],
+    gotIt:'Got it, next',
+    m_rev:'🎉', q_rev:'Almost done, {name}!', r_sub:'Tap send and your application opens in our Telegram chat. Then send your test video in the same chat.',
+    r_keys:['Name','Age','City','TikTok','Facebook','Followers','Khmer on camera','English','Made videos'],
+    send:'Send my application', edit:'Edit my answers',
+    q_done:"You're in the running! 👑", d_sub:"Don't forget to send your test video in the chat. Our team will reply soon.", again:'Telegram did not open? Tap here'
+  },
+  km: {
+    back:'ថយក្រោយ', next:'បន្ត', ok:'យល់ព្រម',
+    kick:'យើងកំពុងជ្រើសរើស Creator', t1:'ក្លាយជាមុខមាត់', t2:'របស់ VOTIVA',
+    introSub:'ថតវីដេអូខ្លីៗ ផ្សព្វផ្សាយការប្រកួតសម្រស់ថ្មីបំផុតនៅកម្ពុជា ហើយទទួលបានប្រាក់។',
+    upto:'រហូតដល់', month:'ក្នុងមួយខែ សម្រាប់ Creator ពូកែ',
+    perks:['ធ្វើការពីទូរស័ព្ទ នៅកន្លែងណាក៏បានក្នុងប្រទេសកម្ពុជា','ម៉ោងធ្វើការបត់បែនតាមជីវិតរបស់អ្នក','ដាក់ពាក្យត្រឹមតែប្រហែល ៣ នាទី'],
+    start:'ចាប់ផ្ដើមដាក់ពាក្យ',
+    m_name:'ដំណើររបស់អ្នកចាប់ផ្ដើមនៅទីនេះ ✨', q_name:'តើអ្នកឈ្មោះអ្វី?', h_name:'អាចប្រើឈ្មោះដែលអ្នកប្រើលើបណ្ដាញសង្គមក៏បាន។', p_name:'ឈ្មោះរបស់អ្នក',
+    m_age:'រីករាយដែលបានស្គាល់ {name}! 💜', q_age:'តើអ្នកអាយុប៉ុន្មាន?', p_age:'អាយុ', e_age:'សូមបញ្ចូលអាយុរបស់អ្នក។', e_minor:'ការងារនេះសម្រាប់អាយុ ១៨ ឆ្នាំឡើងទៅ។ យើងរង់ចាំអ្នកពេលអ្នកអាយុ ១៨ ឆ្នាំ 💜',
+    m_city:'អស្ចារ្យ! Creator មកពីទូទាំងប្រទេសកម្ពុជាកំពុងចូលរួម', q_city:'តើអ្នករស់នៅទីណា?', city:['ភ្នំពេញ','សៀមរាប','ខេត្តផ្សេងទៀត'],
+    m_social:'អ្នកធ្វើបានល្អណាស់ 🔥', q_social:'តើអ្នកបង្ហោះវីដេអូនៅទីណា?', l_tt:'លីង TikTok ឬ @username', l_fb:'លីង Facebook page ឬ profile', q_fol:'តើអ្នកមានអ្នកតាមដានប៉ុន្មាន?', fol:['តិចជាង 1K','1K–10K','10K–50K','50K+'], h_social:'អ្នកតាមដានមិនច្រើន? មិនអីទេ។ បុគ្គលិកលក្ខណៈរបស់អ្នកសំខាន់ជាងគេ។', e_social:'សូមបញ្ចូលលីង TikTok ឬ Facebook យ៉ាងហោចណាស់មួយ។', e_fol:'សូមជ្រើសរើសចំនួនអ្នកតាមដាន។',
+    m_km:'ពាក់កណ្ដាលផ្លូវហើយ! 💪', q_km:'តើអ្នកអាចនិយាយភាសាខ្មែរនៅមុខកាមេរ៉ាដោយទំនុកចិត្តបានទេ?', km:['ចាស ខ្ញុំចូលចិត្តកាមេរ៉ា 🎥','ចាស ហើយកំពុងហាត់ឲ្យកាន់តែល្អ','មិនទាន់ទេ ប៉ុន្តែចង់រៀន'],
+    m_en:'ល្អណាស់! 💜', q_en:'ចុះភាសាអង់គ្លេសរបស់អ្នកវិញ?', en:['ស្ទាត់','មូលដ្ឋាន','មិនសូវចេះ'],
+    m_exp:'ជិតដល់ហើយ។ ប្រាក់រហូតដល់ $1,000 ក្នុងមួយខែកំពុងរង់ចាំ 💰', q_exp:'តើអ្នកធ្លាប់ថតវីដេអូពីមុនទេ?', exp:['ធ្លាប់ ខ្ញុំបង្ហោះជាប្រចាំ','ម្ដងម្កាល','មិនធ្លាប់ទេ នេះជាលើកដំបូង'],
+    m_content:'នេះអាចជាអ្នក 👀', q_content:'នេះជាវីដេអូដែលអ្នកនឹងថត',
+    c:[['👑','គ្មានសង្សារ? គ្មានបញ្ហា','វីដេអូនិយាយ ៣០ វិនាទី អញ្ជើញនារីៗឲ្យចូលរួម។'],['💄','ត្រៀមខ្លួនជាមួយខ្ញុំ (GRWM)','តុបមុខ ពេលកំពុងនិយាយរឿងរ៉ាវ។'],['💃','រាំ + អក្សរ','បទល្បី មិនចាំបាច់និយាយ មានអក្សរលើអេក្រង់។']],
+    seeTT:'មើលវីដេអូរបស់យើងលើ TikTok',
+    m_expect:'ងាយ សប្បាយ និងមានប្រាក់ 💸', q_expect:'អ្វីដែលយើងរំពឹងពីអ្នក',
+    ex:['វីដេអូខ្លី ២-៤ ក្នុងមួយសប្តាហ៍ ជាភាសាខ្មែរ','ធ្វើតាមស្គ្រីប ហើយបន្ថែមស្ទីលផ្ទាល់ខ្លួន','ផ្ញើឯកសារវីដេអូដើមមកយើង'],
+    reward:'ជាថ្នូរនឹងនោះ៖ ប្រាក់សម្រាប់វីដេអូនីមួយៗ និងរហូតដល់ $1,000 ក្នុងមួយខែ សម្រាប់ Creator ពូកែ។',
+    agree:'ល្អណាស់ ខ្ញុំចូលរួម!',
+    m_script:'ជំហានចុងក្រោយ។ អ្នកធ្វើបាន! 🎬', q_script:'វីដេអូសាកល្បងរបស់អ្នក', s_sub:'ថតស្គ្រីប ២០ វិនាទីនេះនៅលើទូរស័ព្ទ ដើម្បីឲ្យយើងឃើញថាមពលរបស់អ្នក។',
+    tips:[['📱','ថតបញ្ឈរ បែរមុខទៅរកពន្លឺបង្អួច'],['😄','ញញឹមធំៗ និយាយមានថាមពល'],['🗣️','អាន VOTIVA ថា «វ៉ូ-ធី-វ៉ា»'],['✨','ថតម្ដងក៏បាន មិនចាំបាច់ល្អឥតខ្ចោះ']],
+    gotIt:'យល់ហើយ បន្ទាប់',
+    m_rev:'🎉', q_rev:'ជិតរួចហើយ {name}!', r_sub:'ចុចផ្ញើ ពាក្យសុំរបស់អ្នកនឹងបើកក្នុង Telegram របស់យើង។ បន្ទាប់មក ផ្ញើវីដេអូសាកល្បងក្នុង chat ដដែល។',
+    r_keys:['ឈ្មោះ','អាយុ','ទីកន្លែង','TikTok','Facebook','អ្នកតាមដាន','ខ្មែរនៅមុខកាមេរ៉ា','អង់គ្លេស','ធ្លាប់ថតវីដេអូ'],
+    send:'ផ្ញើពាក្យសុំ', edit:'កែចម្លើយ',
+    q_done:'អ្នកបានដាក់ពាក្យរួចហើយ! 👑', d_sub:'កុំភ្លេចផ្ញើវីដេអូសាកល្បងក្នុង chat។ ក្រុមការងាររបស់យើងនឹងឆ្លើយតបឆាប់ៗ។', again:'Telegram មិនបើក? ចុចទីនេះ'
+  }
+};
+const SCRIPT_KM = 'សួស្តី! ខ្ញុំឈ្មោះ {name}។ ថ្ងៃនេះខ្ញុំចង់ណែនាំ VOTIVA ជាការប្រកួតសម្រស់អនឡាញថ្មីនៅកម្ពុជា ដែលអ្នកគាំទ្រជាអ្នកបោះឆ្នោត! គ្រាន់តែបង្ហោះរូបថត ក៏អាចចូលរួម និងឈ្នះមកុដ VOTIVA Queen បាន 👑 ចង់ចូលរួមទេ? ផ្ញើសារមកខ្ញុំ!';
+const SCRIPT_EN = 'Hi! My name is {name}. Today I want to introduce VOTIVA, a new online beauty competition in Cambodia where fans vote! Just upload your photos to join and win the VOTIVA Queen crown 👑 Want to join? Message me!';
+
+const A = {lang:'', name:'', age:'', city:'', tt:'', fb:'', fol:'', km:'', en:'', exp:''};
+const ORDER = ['lang','intro','name','age','city','social','km','en','exp','content','expect','script','review','done'];
+const QUIZ = ORDER.slice(2, 12);
+let i = 0, dir = 1;
+const ref = (new URLSearchParams(location.search).get('ref') || '').replace(/[^A-Za-z0-9_-]/g,'').slice(0,40);
+const $ = id => document.getElementById(id);
+const L = () => S[A.lang || 'en'];
+const fill = s => String(s).replace('{name}', esc(A.name.split(' ')[0] || ''));
+const enLabel = (key, val) => { const idx = S[A.lang||'en'][key].indexOf(val); return idx >= 0 ? S.en[key][idx] : val; };
+
+function choice(key, list, chips){
+  return `<div class="opts${chips?' chips':''}">${list.map((o,n)=>`<button class="opt${A[key]===o?' on':''}" data-k="${key}" data-v="${esc(o)}">${chips?'':`<span class="k">${'ABCD'[n]}</span>`}${esc(o)}</button>`).join('')}</div>`;
+}
+function view(name){
+  const t = L();
+  switch(name){
+    case 'lang': return `<div class="center">${CROWN}<h2 style="margin-top:22px">Choose your language</h2><p class="sub" style="font-family:'Kantumruy Pro'">សូមជ្រើសរើសភាសា</p>
+      <div class="lang"><button class="btn" data-lang="km" style="font-family:'Kantumruy Pro'">ភាសាខ្មែរ</button><button class="btn ghost" data-lang="en">English</button></div></div>`;
+    case 'intro': return `<span class="kick">${t.kick}</span><h1>${t.t1}<span class="r">${t.t2}</span></h1>
+      <div class="money"><div><span>${t.upto}</span><br><b>$1,000</b></div><span>${t.month}</span></div>
+      <ul class="list">${t.perks.map(p=>`<li><span class="ck">${CHECK}</span><span>${p}</span></li>`).join('')}</ul>
+      <button class="btn" data-next>${t.start} →</button>`;
+    case 'name': return `<h2>${t.q_name}</h2><p class="sub">${t.h_name}</p><input type="text" id="f_name" autocomplete="name" placeholder="${t.p_name}" value="${esc(A.name)}"><div class="err" id="err"></div><button class="btn" data-next>${t.next} →</button>`;
+    case 'age': return `<h2>${t.q_age}</h2><input type="number" id="f_age" inputmode="numeric" min="13" max="80" placeholder="${t.p_age}" value="${esc(A.age)}"><div class="err" id="err"></div><button class="btn" data-next>${t.next} →</button>`;
+    case 'city': return `<h2>${t.q_city}</h2>${choice('city', t.city)}`;
+    case 'social': return `<h2>${t.q_social}</h2><p class="sub">${t.h_social}</p>
+      <div class="field"><label for="f_tt">${t.l_tt}</label><input type="text" id="f_tt" placeholder="tiktok.com/@yourname" value="${esc(A.tt)}"></div>
+      <div class="field"><label for="f_fb">${t.l_fb}</label><input type="text" id="f_fb" placeholder="facebook.com/yourname" value="${esc(A.fb)}"></div>
+      <p class="sub" style="margin-top:20px;font-weight:600;color:#fff">${t.q_fol}</p>${choice('fol', t.fol, true)}
+      <div class="err" id="err"></div><button class="btn" data-next>${t.next} →</button>`;
+    case 'km': return `<h2>${t.q_km}</h2>${choice('km', t.km)}`;
+    case 'en': return `<h2>${t.q_en}</h2>${choice('en', t.en)}`;
+    case 'exp': return `<h2>${t.q_exp}</h2>${choice('exp', t.exp)}`;
+    case 'content': return `<h2>${t.q_content}</h2><div class="cards">${t.c.map(c=>`<div class="card"><div class="ph">${c[0]}</div><div><h3>${c[1]}</h3><p>${c[2]}</p></div></div>`).join('')}</div>
+      <a class="btn ghost" href="${CONFIG.tiktok}" target="_blank" rel="noopener">${t.seeTT} ↗</a><button class="btn" data-next>${t.next} →</button>`;
+    case 'expect': return `<h2>${t.q_expect}</h2><ul class="list">${t.ex.map(p=>`<li><span class="ck">${CHECK}</span><span>${p}</span></li>`).join('')}</ul>
+      <div class="reward">💰 ${t.reward}</div><button class="btn" data-next>${t.agree} ✋</button>`;
+    case 'script': return `<h2>${t.q_script} 🎬</h2><p class="sub">${t.s_sub}</p>
+      <div class="script"><span class="tag">≈ 20s</span>${fill(SCRIPT_KM)}${A.lang==='en'?`<span class="en">${fill(SCRIPT_EN)}</span>`:''}</div>
+      <div class="tips">${t.tips.map(p=>`<div class="tip"><i>${p[0]}</i>${p[1]}</div>`).join('')}</div>
+      <button class="btn" data-next>${t.gotIt} →</button>`;
+    case 'review': {
+      const v = [A.name, A.age, A.city, A.tt||'–', A.fb||'–', A.fol, A.km, A.en, A.exp];
+      return `<h2>${fill(t.q_rev)}</h2><p class="sub">${t.r_sub}</p><div class="sum">${t.r_keys.map((k,n)=>`<div><span>${k}</span><b>${esc(v[n])}</b></div>`).join('')}</div>
+      <a class="btn" id="send" href="#" target="_blank" rel="noopener">${t.send} ✈️</a><button class="btn ghost" data-goto="name">${t.edit}</button>`;
+    }
+    case 'done': return `<div class="center">${CROWN}<h2 style="margin-top:22px">${t.q_done}</h2><p class="sub">${t.d_sub}</p>
+      <a class="btn" id="send" href="#" target="_blank" rel="noopener">${t.again}</a></div>`;
+  }
+}
+
+function tgLink(){
+  const lines = [
+    '🎬 VOTIVA Creator Application',
+    `Name: ${A.name}`, `Age: ${A.age}`, `City: ${enLabel('city',A.city)}`,
+    `TikTok: ${A.tt||'-'}`, `Facebook: ${A.fb||'-'}`, `Followers: ${enLabel('fol',A.fol)}`,
+    `Khmer on camera: ${enLabel('km',A.km)}`, `English: ${enLabel('en',A.en)}`, `Made videos: ${enLabel('exp',A.exp)}`,
+    `Language: ${A.lang==='km'?'Khmer':'English'}` + (ref?` · ref: ${ref}`:''),
+    '', A.lang==='km' ? 'ខ្ញុំនឹងផ្ញើវីដេអូសាកល្បងបន្ទាប់ 👇' : "I'll send my test video next 👇"
+  ];
+  return `https://t.me/${CONFIG.manager}?text=${encodeURIComponent(lines.join('\n'))}`;
+}
+
+function render(){
+  const name = ORDER[i];
+  const q = QUIZ.indexOf(name);
+  $('track').hidden = q < 0;
+  $('brand').hidden = q >= 0;
+  $('back').hidden = i < 2 || name === 'done';
+  $('fill').style.width = q < 0 ? (name==='review'||name==='done' ? '100%' : '0') : `${Math.round((q+1)/QUIZ.length*100)}%`;
+  if (name==='review'||name==='done') { $('track').hidden = false; $('brand').hidden = true; }
+  const t = L();
+  $('mot').textContent = (t['m_'+name] ? t['m_'+name].replace('{name}', A.name.split(' ')[0] || '') : '');
+  const st = $('stage');
+  st.innerHTML = `<div class="step${dir<0?' rev':''}">${view(name)}</div>`;
+  const send = $('send');
+  if (send) { send.href = tgLink(); send.onclick = submit; }
+  const inp = st.querySelector('input');
+  if (inp && matchMedia('(pointer:fine)').matches) inp.focus();
+  window.scrollTo(0,0);
+}
+function go(n){ dir = n > i ? 1 : -1; i = Math.max(0, Math.min(ORDER.length-1, n)); render(); }
+function err(msg){ const e = $('err'); if (e) e.textContent = msg; return false; }
+
+function validate(){
+  const t = L(), name = ORDER[i];
+  if (name==='name'){ A.name = $('f_name').value.trim(); return A.name ? true : err(t.p_name + ' ✍️'); }
+  if (name==='age'){ const a = parseInt($('f_age').value,10); if (!a) return err(t.e_age); if (a < 18) return err(t.e_minor); A.age = String(a); return true; }
+  if (name==='social'){ A.tt = $('f_tt').value.trim(); A.fb = $('f_fb').value.trim(); if (!A.tt && !A.fb) return err(t.e_social); if (!A.fol) return err(t.e_fol); return true; }
+  return true;
+}
+function submit(){
+  if (CONFIG.webhook) try { fetch(CONFIG.webhook,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...A, ref})}).catch(()=>{}); } catch(_){}
+  if (window.ttq) try { ttq.track('SubmitForm'); } catch(_){}
+  if (window.fbq) try { fbq('track','Lead'); } catch(_){}
+  if (ORDER[i]==='review') setTimeout(()=>go(ORDER.indexOf('done')), 400);
+}
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.lang){ A.lang = b.dataset.lang; document.body.classList.toggle('km', A.lang==='km'); document.documentElement.lang = A.lang; go(1); }
+  else if (b.id==='back'){ go(i-1); }
+  else if ('next' in b.dataset){ if (validate()) go(i+1); }
+  else if (b.dataset.goto){ go(ORDER.indexOf(b.dataset.goto)); }
+  else if (b.dataset.k){
+    const k = b.dataset.k; A[k] = b.dataset.v;
+    b.parentElement.querySelectorAll('.opt').forEach(o=>o.classList.toggle('on', o===b));
+    if (k==='fol'){ if (ORDER[i]==='social') { A.tt = $('f_tt').value.trim(); A.fb = $('f_fb').value.trim(); } err(''); }
+    else setTimeout(()=>go(i+1), 280);
+  }
+});
+document.addEventListener('keydown', e => {
+  if (e.key==='Enter' && e.target.tagName==='INPUT'){ e.preventDefault(); if (validate()) go(i+1); }
+});
+render();
+}
+</script>
+
+</body>
+</html>
