@@ -102,6 +102,25 @@ body.km .btn{font-family:'Kantumruy Pro';font-weight:700}
 .sum b{text-align:right;overflow-wrap:anywhere}
 .crown{width:110px;margin:0 auto;display:block;animation:pop .7s .1s both}
 .center{text-align:center}
+.info{margin-top:40px}
+.info h2{font-size:clamp(22px,6vw,26px)}
+.comps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.comp{padding:16px 14px;border-radius:20px;background:var(--panel);border:1px solid var(--line)}
+.comp b{display:block;font:900 30px/1 Archivo;color:#fff;text-shadow:0 0 24px rgba(246,71,99,.5)}
+.comp .pl{display:block;font-size:12px;color:var(--pink);margin-top:2px}
+.comp h3{margin:10px 0 0;font-size:15px;font-family:Inter}
+.comp span{font-size:13px;color:var(--soft)}
+.how{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-direction:column;gap:10px}
+.how li{display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:18px;background:var(--panel);border:1px solid var(--line);font-weight:600}
+.how .n{flex:none;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--violet),var(--rose));display:flex;align-items:center;justify-content:center;font:900 16px Archivo}
+.faq{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';color:var(--pink);font-size:20px;line-height:1}
+details[open] summary::after{content:'–'}
+details p{margin:8px 0 0;font-size:15px;color:var(--soft)}
+.ready{text-align:center;padding:26px 20px;border-radius:26px;background:linear-gradient(160deg,rgba(246,71,99,.25),rgba(137,110,222,.2));border:1px solid rgba(255,255,255,.18)}
 .lang{display:grid;gap:12px;margin-top:28px}
 </style>
 
@@ -121,6 +140,7 @@ body.km .btn{font-family:'Kantumruy Pro';font-weight:700}
 /* ===== CONFIG ===== */
 const CONFIG = {
   manager: 'votivateam',   // Telegram username that receives applications
+  bot: 'votivabot',        // VOTIVA bot username without @ (e.g. 'votiva_bot'); the button stays hidden until set
   tiktok: 'https://www.tiktok.com/@votivacambodia',
   webhook: ''              // optional: URL that also receives the answers as JSON (e.g. a Supabase function)
 };
@@ -138,6 +158,16 @@ const S = {
     upto:'Up to', month:'a month for top creators',
     perks:['Work from your phone, anywhere in Cambodia','Flexible schedule that fits your life','Takes about 3 minutes to apply'],
     start:'Start my application',
+    about:[
+      ['What is VOTIVA?','VOTIVA is a new online beauty competition in Cambodia, right inside Telegram. Girls join competitions, battle one-on-one, and fans vote for free. The winner is crowned VOTIVA Queen 👑 and wins the prize pool.'],
+      ['Your role as a creator','You film short videos in Khmer that introduce VOTIVA and our competitions. We give you the scripts and ideas, you bring your energy and style. Everything is filmed on your phone.'],
+      ['How you get paid','You get paid for every video you make. Top creators earn up to $1,000 a month.']
+    ],
+    seeBot:'Open the VOTIVA bot',
+    compH:'Our competitions', comps:[['The First Crown','$1,000','By invitation'],['Diamond of Cambodia','$800','Premium'],['Single Queen','$600','For single girls'],['Rising Star','$250','Fast, 6 days']], poolL:'prize pool',
+    howH:'How to start', how:['Fill in the 3-minute application','Record a short test video with our script','Our team contacts you on Telegram'],
+    faqH:'Questions girls ask', faq:[['Do I need a lot of followers?','No. Personality and energy matter most. Small creators are welcome.'],['Do I need to go to an office?','No. You work from your phone, anywhere in Cambodia.'],['Do I need to join a competition myself?',"No. As a creator you make videos. You're welcome to compete too if you want!"],['Do I need to speak English?','Khmer is the main language. English is a bonus.'],['When will I hear back?','Our team replies to every application on Telegram.']],
+    readyH:'Ready to be the face of VOTIVA?',
     m_name:'Your journey starts here ✨', q_name:"What's your name?", h_name:'The name you use on social media is fine too.', p_name:'Your name',
     m_age:'Nice to meet you, {name}! 💜', q_age:'How old are you?', p_age:'Age', e_age:'Please enter your age.', e_minor:'This role is for ages 18 and up. We would love to hear from you when you turn 18 💜',
     m_city:'Great! Creators from all over Cambodia are joining', q_city:'Where do you live?', city:['Phnom Penh','Siem Reap','Another province'],
@@ -167,6 +197,16 @@ const S = {
     upto:'រហូតដល់', month:'ក្នុងមួយខែ សម្រាប់ Creator ពូកែ',
     perks:['ធ្វើការពីទូរស័ព្ទ នៅកន្លែងណាក៏បានក្នុងប្រទេសកម្ពុជា','ម៉ោងធ្វើការបត់បែនតាមជីវិតរបស់អ្នក','ដាក់ពាក្យត្រឹមតែប្រហែល ៣ នាទី'],
     start:'ចាប់ផ្ដើមដាក់ពាក្យ',
+    about:[
+      ['VOTIVA ជាអ្វី?','VOTIVA ជាការប្រកួតសម្រស់អនឡាញថ្មីនៅកម្ពុជា នៅក្នុង Telegram ផ្ទាល់។ នារីៗចូលរួមការប្រកួត ប្រកួតម្នាក់ទល់ម្នាក់ ហើយអ្នកគាំទ្របោះឆ្នោតដោយឥតគិតថ្លៃ។ អ្នកឈ្នះនឹងទទួលបានមកុដ VOTIVA Queen 👑 និងប្រាក់រង្វាន់។'],
+      ['តួនាទីរបស់អ្នកជា Creator','អ្នកថតវីដេអូខ្លីៗជាភាសាខ្មែរ ណែនាំ VOTIVA និងការប្រកួតរបស់យើង។ យើងផ្ដល់ស្គ្រីប និងគំនិត អ្នកនាំមកនូវថាមពល និងស្ទីលរបស់អ្នក។ ថតទាំងអស់នៅលើទូរស័ព្ទរបស់អ្នក។'],
+      ['របៀបទទួលប្រាក់','អ្នកទទួលបានប្រាក់សម្រាប់វីដេអូនីមួយៗដែលអ្នកថត។ Creator ពូកែអាចរកបានរហូតដល់ $1,000 ក្នុងមួយខែ។']
+    ],
+    seeBot:'បើក bot VOTIVA',
+    compH:'ការប្រកួតរបស់យើង', comps:[['The First Crown','$1,000','តាមការអញ្ជើញ'],['Diamond of Cambodia','$800','លំដាប់ខ្ពស់'],['Single Queen','$600','សម្រាប់នារីនៅលីវ'],['Rising Star','$250','លឿន ៦ ថ្ងៃ']], poolL:'ប្រាក់រង្វាន់សរុប',
+    howH:'របៀបចាប់ផ្ដើម', how:['បំពេញពាក្យសុំ ៣ នាទី','ថតវីដេអូសាកល្បងខ្លីតាមស្គ្រីបរបស់យើង','ក្រុមការងាររបស់យើងទាក់ទងអ្នកតាម Telegram'],
+    faqH:'សំណួរដែលនារីៗតែងសួរ', faq:[['តើត្រូវមានអ្នកតាមដានច្រើនទេ?','មិនចាំបាច់ទេ។ បុគ្គលិកលក្ខណៈ និងថាមពលសំខាន់ជាងគេ។ Creator តូចៗក៏ស្វាគមន៍ដែរ។'],['តើត្រូវទៅការិយាល័យទេ?','មិនចាំបាច់ទេ។ អ្នកធ្វើការពីទូរស័ព្ទ នៅកន្លែងណាក៏បានក្នុងប្រទេសកម្ពុជា។'],['តើខ្ញុំត្រូវចូលរួមប្រកួតដែរឬទេ?','មិនចាំបាច់ទេ។ ជា Creator អ្នកថតវីដេអូ។ បើចង់ប្រកួតដែរ ក៏ស្វាគមន៍!'],['តើត្រូវចេះភាសាអង់គ្លេសទេ?','ភាសាខ្មែរជាភាសាសំខាន់។ ចេះអង់គ្លេសជាការបន្ថែម។'],['ពេលណាខ្ញុំនឹងទទួលបានចម្លើយ?','ក្រុមការងាររបស់យើងឆ្លើយតបរាល់ពាក្យសុំតាម Telegram។']],
+    readyH:'ត្រៀមក្លាយជាមុខមាត់របស់ VOTIVA ហើយឬនៅ?',
     m_name:'ដំណើររបស់អ្នកចាប់ផ្ដើមនៅទីនេះ ✨', q_name:'តើអ្នកឈ្មោះអ្វី?', h_name:'អាចប្រើឈ្មោះដែលអ្នកប្រើលើបណ្ដាញសង្គមក៏បាន។', p_name:'ឈ្មោះរបស់អ្នក',
     m_age:'រីករាយដែលបានស្គាល់ {name}! 💜', q_age:'តើអ្នកអាយុប៉ុន្មាន?', p_age:'អាយុ', e_age:'សូមបញ្ចូលអាយុរបស់អ្នក។', e_minor:'ការងារនេះសម្រាប់អាយុ ១៨ ឆ្នាំឡើងទៅ។ យើងរង់ចាំអ្នកពេលអ្នកអាយុ ១៨ ឆ្នាំ 💜',
     m_city:'អស្ចារ្យ! Creator មកពីទូទាំងប្រទេសកម្ពុជាកំពុងចូលរួម', q_city:'តើអ្នករស់នៅទីណា?', city:['ភ្នំពេញ','សៀមរាប','ខេត្តផ្សេងទៀត'],
@@ -214,7 +254,12 @@ function view(name){
     case 'intro': return `<span class="kick">${t.kick}</span><h1>${t.t1}<span class="r">${t.t2}</span></h1>
       <div class="money"><div><span>${t.upto}</span><br><b>$1,000</b></div><span>${t.month}</span></div>
       <ul class="list">${t.perks.map(p=>`<li><span class="ck">${CHECK}</span><span>${p}</span></li>`).join('')}</ul>
-      <button class="btn" data-next>${t.start} →</button>`;
+      <button class="btn" data-next>${t.start} →</button>
+      ${t.about.map((a,n)=>`<section class="info"><h2>${a[0]}</h2><p class="sub">${a[1]}</p>${n===0&&CONFIG.bot?`<a class="btn ghost" href="https://t.me/${CONFIG.bot}" target="_blank" rel="noopener">${t.seeBot} ↗</a>`:''}</section>`).join('')}
+      <section class="info"><h2>${t.compH}</h2><div class="comps">${t.comps.map(c=>`<div class="comp"><b>${c[1]}</b><span class="pl">${t.poolL}</span><h3>${c[0]}</h3><span>${c[2]}</span></div>`).join('')}</div></section>
+      <section class="info"><h2>${t.howH}</h2><ol class="how">${t.how.map((h,n)=>`<li><span class="n">${n+1}</span><span>${h}</span></li>`).join('')}</ol></section>
+      <section class="info"><h2>${t.faqH}</h2><div class="faq">${t.faq.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')}</div></section>
+      <section class="info ready"><h2>${t.readyH}</h2><button class="btn" data-next>${t.start} →</button></section>`;
     case 'name': return `<h2>${t.q_name}</h2><p class="sub">${t.h_name}</p><input type="text" id="f_name" autocomplete="name" placeholder="${t.p_name}" value="${esc(A.name)}"><div class="err" id="err"></div><button class="btn" data-next>${t.next} →</button>`;
     case 'age': return `<h2>${t.q_age}</h2><input type="number" id="f_age" inputmode="numeric" min="13" max="80" placeholder="${t.p_age}" value="${esc(A.age)}"><div class="err" id="err"></div><button class="btn" data-next>${t.next} →</button>`;
     case 'city': return `<h2>${t.q_city}</h2>${choice('city', t.city)}`;
